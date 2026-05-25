@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam Week Execution System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <div id="header">
+    <div class="header-top">
+      <span class="exam-badge">EXAM MODE</span>
+      <h1>WEEK EXECUTION SYSTEM</h1>
+    </div>
+    <div class="header-mantra">"If I study, the day is successful."</div>
+
+    <!-- Drive Panel -->
+    <div id="drive-panel">
+      <div class="drive-label">GOOGLE DRIVE · pj895386@gmail.com</div>
+      <div class="drive-path">
+        📁 <a href="https://drive.google.com/drive/folders/1uxnzy3-enVOgGPY5Q7tduw1JgPJdXnyA" target="_blank" rel="noreferrer">Exam Week Tracker</a>
+        <span> / exam-week-tracker.json</span>
+      </div>
+      <div class="drive-actions">
+        <button id="btn-save" class="btn btn-green">↑ SAVE TO DRIVE</button>
+        <button id="btn-load" class="btn btn-blue">↓ LOAD FROM DRIVE</button>
+        <span id="drive-msg"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TABS ── -->
+  <div id="tabs">
+    <button class="tab-btn active-tracker" data-tab="tracker">📅 TRACKER</button>
+    <button class="tab-btn" data-tab="todo">✏️ TO-DO</button>
+    <button class="tab-btn" data-tab="graph">📊 GRAPH</button>
+    <button class="tab-btn" data-tab="log">📝 LOG</button>
+  </div>
+
+  <!-- ── MAIN ── -->
+  <div id="main">
+
+    <!-- ══ TRACKER TAB ══ -->
+    <div id="tab-tracker" class="tab-panel active">
+
+      <!-- Daily Check-in -->
+      <section>
+        <div class="section-label">
+          <div class="section-dot" style="background:#ff4136"></div>
+          <span>DAILY CHECK-IN</span>
+        </div>
+
+        <div id="day-grid"></div>
+
+        <!-- Day Detail -->
+        <div id="day-detail">
+          <div id="day-detail-title" class="day-detail-title"></div>
+          <div id="check-studied" class="check-row">
+            <span class="check-emoji">📖</span>
+            <span class="check-label">Did I study today?</span>
+            <span id="checkmark-studied" class="check-mark">○</span>
+          </div>
+          <div id="check-avoided" class="check-row">
+            <span class="check-emoji">🚫</span>
+            <span class="check-label">Did I avoid distractions?</span>
+            <span id="checkmark-avoided" class="check-mark">○</span>
+          </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-row">
+          <span class="progress-label">STUDY DAYS</span>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill" style="width:0%"></div>
+          </div>
+          <span id="progress-count" class="progress-count">0/6</span>
+        </div>
+      </section>
+
+      <!-- Log Session -->
+      <section>
+        <div class="section-label">
+          <div class="section-dot" style="background:#4caf50"></div>
+          <span>LOG A STUDY SESSION</span>
+        </div>
+
+        <button id="btn-open-log" class="btn btn-green btn-full">+ RECORD STUDY SESSION</button>
+
+        <div id="log-form" class="form-box" style="display:none">
+          <select id="log-subject" class="inp"></select>
+          <div class="row">
+            <input id="log-duration" type="number" class="inp" min="10" max="300" value="60" placeholder="Minutes" />
+            <span class="unit">min</span>
+          </div>
+          <input id="log-notes" type="text" class="inp" placeholder="Notes (optional)" />
+          <div class="row">
+            <button id="btn-log-submit" class="btn btn-green" style="flex:1;text-align:center">✔ LOG</button>
+            <button id="btn-cancel-log" class="btn">CANCEL</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Energy -->
+      <section>
+        <div class="section-label">
+          <div class="section-dot" style="background:#f5a623"></div>
+          <span>TODAY'S ENERGY</span>
+        </div>
+
+        <div class="energy-row">
+          <div id="energy-high" class="energy-card">
+            <div class="energy-label">🔋 High Energy</div>
+            <div class="energy-sub">2 blocks</div>
+          </div>
+          <div id="energy-low" class="energy-card">
+            <div class="energy-label">🪫 Low Energy</div>
+            <div class="energy-sub">1 block = WIN</div>
+          </div>
+        </div>
+
+        <div id="energy-detail"></div>
+      </section>
+
+      <!-- Subjects -->
+      <section>
+        <div class="section-label">
+          <div class="section-dot" style="background:#7bc8f6"></div>
+          <span>MY SUBJECTS</span>
+        </div>
+
+        <div id="subject-chips" class="subject-chips"></div>
+
+        <div class="row">
+          <input id="new-subject" type="text" class="inp" placeholder="Add a subject…" />
+          <button id="btn-add-subject" class="btn btn-blue">ADD</button>
+        </div>
+      </section>
+
+      <!-- Mantra -->
+      <div id="mantra-box">
+        <div class="mantra-hint">TAP FOR MINDSET</div>
+        <div id="mantra-icon" class="mantra-icon">💬</div>
+        <div id="mantra-text">
+          "I am not building my future this week.<br>
+          <strong>I am securing my next level.</strong>"
+        </div>
+      </div>
+
+    </div><!-- /tab-tracker -->
+
+
+    <!-- ══ TO-DO TAB ══ -->
+    <div id="tab-todo" class="tab-panel">
+
+      <section>
+        <div class="section-label">
+          <div class="section-dot" style="background:#f5a623"></div>
+          <span>ADD TASK</span>
+        </div>
+
+        <div class="form-box">
+          <select id="todo-subject" class="inp"></select>
+          <input id="todo-task" type="text" class="inp" placeholder="What needs to be done?" />
+          <div class="priority-row">
+            <button class="priority-btn active-normal" data-priority="high">HIGH</button>
+            <button class="priority-btn active-normal" data-priority="normal">NORMAL</button>
+            <button class="priority-btn active-normal" data-priority="low">LOW</button>
+          </div>
+          <button id="btn-add-todo" class="btn btn-yellow btn-full">+ ADD TASK</button>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-label">
+          <div class="section-dot" style="background:#f5a623"></div>
+          <span>TASKS</span>
+        </div>
+        <div id="todo-list"></div>
+      </section>
+
+    </div><!-- /tab-todo -->
+
+
+    <!-- ══ GRAPH TAB ══ -->
+    <div id="tab-graph" class="tab-panel">
+
+      <section>
+        <div class="section-label">
+          <div class="section-dot" style="background:#7bc8f6"></div>
+          <span>STUDY MINUTES PER DAY</span>
+        </div>
+
+        <div id="chart-empty" class="empty-state">Log sessions in Tracker to see your graph</div>
+        <div id="chart-wrap" style="display:none">
+          <div id="bar-chart"></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-label">
+          <div class="section-dot" style="background:#f5a623"></div>
+          <span>BY SUBJECT</span>
+        </div>
+        <div id="subject-bars"></div>
+      </section>
+
+      <section>
+        <div class="section-label">
+          <div class="section-dot" style="background:#4caf50"></div>
+          <span>WEEKLY SUMMARY</span>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-card">
+            <div id="summary-total-min" class="summary-value">0</div>
+            <div class="summary-label">TOTAL MIN</div>
+          </div>
+          <div class="summary-card">
+            <div id="summary-sessions" class="summary-value">0</div>
+            <div class="summary-label">SESSIONS</div>
+          </div>
+          <div class="summary-card">
+            <div id="summary-study-days" class="summary-value">0</div>
+            <div class="summary-label">STUDY DAYS</div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /tab-graph -->
+
+
+    <!-- ══ LOG TAB ══ -->
+    <div id="tab-log" class="tab-panel">
+
+      <section>
+        <div class="section-label">
+          <div class="section-dot" style="background:#aaa"></div>
+          <span>FULL STUDY LOG</span>
+        </div>
+        <div id="log-list"></div>
+      </section>
+
+    </div><!-- /tab-log -->
+
+  </div><!-- /main -->
+
+  <div id="footer">REST IS PART OF THE SYSTEM — NOT FAILURE</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
